@@ -1,370 +1,350 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santiago Almeida Bolaños · Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer in Sofia. Scalable systems, clean APIs, zero drama.">
+  <meta name="google-site-verification" content="1v8JngruqK2nozrDvBW0OBUEKeRG7mzIoCy_OfMyMeE">
+  <meta name="theme-color" content="#2f4bd8">
+  <meta property="og:title" content="Santiago Almeida Bolaños · Senior Software Engineer">
+  <meta property="og:description" content="Scalable systems, clean APIs, zero drama. Backend engineer in Sofia.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="assets/icons/icon-96x96.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --surface: #ffffff;
+      --ink: #142033;
+      --muted: #56657a;
+      --line: #d3dae4;
+      --accent: #2f4bd8;
+      --ok: #178a5c;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "IBM Plex Sans", system-ui, sans-serif;
+      --wrap: 70rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1622;
+        --surface: #152031;
+        --ink: #e5ebf3;
+        --muted: #9aa8bb;
+        --line: #26344a;
+        --accent: #8aa2ff;
+        --ok: #45c98f;
+      }
+    }
 
-    <meta name="description" content="Santiago Almeida Bolaños, Senior Software Engineer in Sofia. Scalable systems, clean APIs, zero drama.">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.65 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
 
-    <!-- Google verification tag -->
-    <meta name="google-site-verification" content="1v8JngruqK2nozrDvBW0OBUEKeRG7mzIoCy_OfMyMeE" />
+    /* Header */
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-block: 1.5rem;
+    }
+    .top .name { font: 600 1.05rem/1 var(--display); color: var(--ink); text-decoration: none; }
+    .top nav { display: flex; gap: 1.5rem; }
+    .top nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .top nav a:hover { color: var(--ink); }
+    @media (max-width: 40rem) { .top nav { display: none; } }
 
-    <!-- Manifest -->
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="assets/icons/icon-144x144.png">
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center;
+      padding-block: 4rem 6rem;
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .95rem; color: var(--muted); margin: 0 0 1.75rem;
+    }
+    .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+    .hero h1 {
+      font: 800 clamp(2.6rem, 6.4vw, 5.2rem)/0.98 var(--display);
+      letter-spacing: -0.035em; margin: 0 0 1.75rem; text-wrap: balance;
+    }
+    .lede { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0 0 2.25rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .btn {
+      display: inline-block; padding: .85rem 1.4rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; border: 2px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: var(--bg); }
+    .btn.ghost { color: var(--accent); }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
 
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    /* System diagram */
+    .system { width: 100%; height: auto; overflow: visible; }
+    .system .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+    .system .flow { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round;
+      stroke-dasharray: 1 0; }
+    .system .node { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+    .system .node.core { fill: var(--accent); stroke: var(--accent); }
+    .system text { font: 500 13px var(--body); fill: var(--muted); }
+    .system text.core-label { fill: var(--bg); font-weight: 600; }
+    @media (prefers-reduced-motion: no-preference) {
+      .system .flow { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s ease-out .3s forwards; }
+      .system g[class^="n"] { opacity: 0; animation: appear .4s ease-out forwards; }
+      .system .n1 { animation-delay: .5s; } .system .n2 { animation-delay: .75s; }
+      .system .n3 { animation-delay: 1s; } .system .n4 { animation-delay: 1.25s; }
+      .system .n5 { animation-delay: 1.5s; }
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+    @media (max-width: 52rem) {
+      .hero { grid-template-columns: 1fr; padding-block: 2rem 4rem; }
+      .system { max-width: 26rem; }
+    }
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
-    <link rel="stylesheet" href="assets/css/fa-brands.min.css">
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <link rel="stylesheet" href="assets/css/app.css">
+    /* Sections */
+    section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
+    .split { display: grid; grid-template-columns: 16rem 1fr; gap: 2.5rem; }
+    @media (max-width: 52rem) { .split { grid-template-columns: 1fr; gap: 1.25rem; } }
+    h2 { font: 600 1.75rem/1.15 var(--display); letter-spacing: -0.015em; margin: 0; }
+    h3 { font: 600 1.2rem/1.3 var(--display); margin: 0; }
+    p { margin: 0 0 1rem; max-width: 40rem; }
 
-    <title>Santiago Almeida Bolaños · Senior Software Engineer</title>
-  </head>
-  <body id="home">
-    <h1 class="display-5 text-center pt-3 text-muted animated fadeIn">Santiago Almeida Bolaños</h1>
+    .about { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: start; }
+    .about img { width: 9rem; height: 9rem; object-fit: cover; border-radius: 50%; border: 4px solid var(--surface); }
+    @media (max-width: 40rem) { .about { grid-template-columns: 1fr; } .about img { order: -1; width: 7rem; height: 7rem; } }
+    .signoff { font-family: var(--display); font-weight: 600; color: var(--ink); }
 
-    <!-- NAVBAR SECTION -->
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+    @media (max-width: 40rem) { .skills { grid-template-columns: 1fr; } }
+    .skills h3 { margin-bottom: .5rem; }
+    .skills p { color: var(--muted); margin: 0; }
 
-    <nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark py-0 px-5 animated fadeIn">
-      <a class="navbar-brand" href="#">Senior Software Engineer</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    /* Timeline */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 7.5rem; top: .6rem; bottom: .6rem; width: 2px; background: var(--line); }
+    .job { display: grid; grid-template-columns: 6.5rem 1fr; gap: 2.25rem; padding-bottom: 2.75rem; position: relative; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before { content: ""; position: absolute; left: calc(7.5rem - 5px); top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+    .job.current::before { background: var(--accent); }
+    .when { color: var(--muted); font-size: .95rem; padding-top: .1rem; font-variant-numeric: tabular-nums; }
+    .job .org { color: var(--muted); margin: .15rem 0 .75rem; }
+    .job ul { margin: 0; padding-left: 1.1rem; max-width: 40rem; }
+    .job li { margin-bottom: .35rem; }
+    .job li::marker { color: var(--accent); }
+    @media (max-width: 40rem) {
+      .timeline::before { left: 5px; }
+      .job { grid-template-columns: 1fr; gap: .25rem; padding-left: 1.75rem; }
+      .job::before { left: 0; }
+    }
 
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#home">Home <span class="sr-only">(current)</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#work">Experience</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#education">Education</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#formation-activities">Achievements</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
+    .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+    .facts li { max-width: 40rem; }
+    .facts span { display: block; color: var(--muted); }
+
+    /* Contact */
+    .contact { padding-block: 6rem 4rem; }
+    .contact h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.5rem; }
+    .mail { font: 600 clamp(1.15rem, 2.6vw, 1.6rem)/1.3 var(--display); word-break: break-all; }
+    .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+    footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap top">
+    <a class="name" href="#">Santiago Almeida Bolaños</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
 
-    <!-- Main Content -->
-
-    <div class="container py-3">
-      <div class="row flex-row">
-        <div class="col-lg-4">
-
-          <!-- Profile Card -->
-
-          <section class="animated fadeInLeft" style="margin-top: 5px;">
-            <div class="card m-auto" style="width: 18rem;">
-              <div class="text-center" style="position: relative">
-                <img class="card-img" src="assets/img/profile-4.jpg" alt="Santiago Almeida Bolaños">
-              </div>
-              <div class="text-muted text-left p-1 pr-3 pt-3">
-                <ul class="fa-ul">
-                  <li><i class="fa-li fa fa-camera"></i>  <a href="https://santiago-almeida.com" target="_blank">santiago-almeida.com</a></li>
-                  <li><i class="fa-li fa fa-envelope"></i>  <a href="mailto:santiagoalmeidabolannos@gmail.com">santiagoalmeidabolannos@gmail.com</a></li>
-                  <li><i class="fa-li fa fa-map-marker-alt"></i> Sofia, Bulgaria</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- Skills -->
-
-          <section id="skills-resume" class="animated fadeInDown my-4">
-            <div class="container text-lg-center text-muted">
-              <h1 class="display-5">Skills</h1>
-              <div class="gradient-divider"></div>
-              <div class="p-3">
-                <p><strong>Distributed systems</strong>, <strong>Microservices</strong>, Event-driven design, API design (REST, GraphQL federation)</p>
-                <p><strong>Kubernetes</strong>, Docker, AWS &amp; serverless, Observability</p>
-                <p><strong>TypeScript</strong>, <strong>Node.js</strong>, NestJS</p>
-                <p><strong>AI agents</strong>: orchestrating them across build, review and testing</p>
-              </div>
-            </div>
-          </section>
-        </div>
-        <div class="col-lg-8">
-
-          <!-- Profile -->
-
-          <section class="animated fadeInRight" id="profile">
-            <div class="container text-muted">
-              <h1 class="display-5">Profile</h1>
-              <div class="gradient-divider"></div>
-              <div class="container py-4">
-                <p>
-                  10+ years building software, from projects and classrooms in Cuba to backend platforms at Quickbase, Deutsche Telekom and FIRST here in Sofia.
-                </p>
-                <p>
-                  I design and run scalable, distributed systems: the services, the infrastructure and everything that keeps them healthy in production. Lately I've been pairing that with AI agents, orchestrating them as part of how I build, review and ship.
-                </p>
-                <p>
-                  If it's fun, let's code it. PD: Go JavaScript!!!
-                </p>
-                <p class="mb-0">Spanish (native) · English (full professional) · Bulgarian (basic)</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Social Networks -->
-
-          <section class="animated fadeInUp" id="social-networks">
-            <div class="container gradient-background p-5">
-              <h1>Find me on:</h1>
-              <div class="row pt-4">
-                <div class="col">
-                  <a href="https://www.linkedin.com/in/santiago-almeida-bola%C3%B1os-923a4396/" target="_blank">
-                    <span class="fab fa-linkedin fa-5x icon" aria-hidden="true"></span>
-                    <p>LinkedIn</p>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="https://github.com/santiagoalmeidabolannos" target="_blank">
-                    <span class="fab fa-github fa-5x icon" aria-hidden="true"></span>
-                    <p>GitHub</p>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="https://www.instagram.com/santi_and_the_camera" target="_blank">
-                    <span class="fab fa-instagram fa-5x icon" aria-hidden="true"></span>
-                    <p>Instagram</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to new roles in Sofia or remote</p>
+        <h1>Scalable systems, clean APIs, zero drama.</h1>
+        <p class="lede">I'm a senior software engineer who builds and runs the backend: distributed services, the infrastructure under them, and the AI agents that now help me ship them.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:santiagoalmeidabolannos@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/santiago-almeida-bola%C3%B1os-923a4396/" target="_blank" rel="noopener">See my LinkedIn</a>
         </div>
       </div>
 
-      <!-- Work Experience -->
-
-      <section id="work" class="wow animated fadeInUp">
-        <div class="container text-muted py-4">
-          <h1 class="display-5">Experience</h1>
-          <div class="gradient-divider"></div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Senior Software Engineer, FIRST – Best in Sports · 2025 – 2026</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Designed and evolved a scalable, event-driven microservices architecture for a sports platform.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Owned services end to end, from design to deployment, operation and monitoring on Kubernetes.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Brought AI agents into the team's engineering workflow, coordinating them across implementation, review and testing.</p></div>
-            </div>
-          </div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Senior Software Engineer, Quickbase · 2021 – 2024</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built and evolved serverless GraphQL services behind core features of an enterprise low-code platform.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Played a key part in moving the platform to the cloud, from service design to production monitoring.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Shaped the API layer that powered the product's UI modernization.</p></div>
-            </div>
-          </div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Senior Software Engineer, Musala Soft for Deutsche Telekom · 2019 – 2021</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Moved Qivicon smart-home IoT services to the cloud, building the components that let them scale.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Designed a federated GraphQL architecture that brought the platform's APIs together.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built event-driven backend services around device data and events.</p></div>
-            </div>
-          </div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Full Stack Developer, Mauer Principles &amp; Kewelta · 2018 – 2019</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built JavaScript microservices for authentication, chat, notifications and message-driven apps.</p></div>
-            </div>
-          </div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Lecturer and Web Developer, University of Matanzas · 2017 – 2019</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built web apps and Docker-based microservices for the university campus.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Taught web programming with modern JavaScript.</p></div>
-            </div>
-          </div>
-
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>Software Developer, XETID, DESOFT &amp; ARCOS-BBI · 2014 – 2017</strong></h5>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built EncontrArte, a mobile app for the National Council of the Performing Arts, plus business software modules.</p></div>
-            </div>
-            <div class="row pl-5 py-2">
-              <div class="col-sm-1 col-dot"><span class="fa fa-dot-circle"></span></div>
-              <div class="col"><p>Built the configuration module of SGS-ACDAM, a rights-management system for Cuba's music authors' agency.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Education -->
-
-      <section id="education" class="wow animated fadeInUp">
-        <div class="container text-muted py-4">
-          <h1 class="display-5">Education</h1>
-          <div class="gradient-divider"></div>
-          <div class="row py-4">
-            <div class="col-sm-6">
-              <div class="card text-white">
-                <div class="card-body">
-                  <h5 class="card-title">B.Eng. in Information Technology</h5>
-                  <p class="card-text" style="margin-bottom: 0">University of Matanzas</p>
-                  <p class="card-text">June 2017 · Matanzas, Cuba</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 mt-small">
-              <div class="card text-white">
-                <div class="card-body">
-                  <h5 class="card-title">Postgraduate in Ontologies and their Applications</h5>
-                  <p class="card-text" style="margin-bottom: 0">University of Informatics Sciences</p>
-                  <p class="card-text">February 2018 · Havana, Cuba</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Achievements -->
-
-      <section id="formation-activities" class="wow animated fadeInUp">
-        <div class="container text-muted py-4">
-          <h1 class="display-5">Achievements</h1>
-          <div class="gradient-divider"></div>
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>ACM-ICPC Caribbean Finals · 2014 &amp; 2015</strong></h5>
-            <p class="pl-5">Represented the University of Matanzas in competitive programming and led the team to 13th place in 2015.</p>
-          </div>
-          <div class="container pt-4">
-            <h5 class="text-uppercase"><strong>SemEval · 2014</strong></h5>
-            <p class="pl-5">Co-authored a paper on semantic similarity and sentiment analysis for SemEval, an international NLP evaluation contest.</p>
-          </div>
-        </div>
-      </section>
+      <svg class="system" viewBox="0 0 420 360" role="img" aria-label="Diagram of an API gateway connected to five services">
+        <path class="edge" d="M210 180 L80 70 M210 180 L340 70 M210 180 L360 230 M210 180 L210 320 M210 180 L60 250"/>
+        <path class="flow" d="M80 70 L210 180 L340 70"/>
+        <path class="flow" d="M60 250 L210 180 L360 230"/>
+        <path class="flow" d="M210 180 L210 320"/>
+        <g class="n1"><rect class="node" x="30" y="48" width="100" height="44" rx="10"/><text x="80" y="75" text-anchor="middle">events</text></g>
+        <g class="n2"><rect class="node" x="290" y="48" width="100" height="44" rx="10"/><text x="340" y="75" text-anchor="middle">services</text></g>
+        <g class="n3"><rect class="node" x="310" y="208" width="100" height="44" rx="10"/><text x="360" y="235" text-anchor="middle">k8s</text></g>
+        <g class="n4"><rect class="node" x="160" y="298" width="100" height="44" rx="10"/><text x="210" y="325" text-anchor="middle">monitoring</text></g>
+        <g class="n5"><rect class="node" x="10" y="228" width="100" height="44" rx="10"/><text x="60" y="255" text-anchor="middle">AI agents</text></g>
+        <rect class="node core" x="150" y="152" width="120" height="56" rx="12"/>
+        <text class="core-label" x="210" y="185" text-anchor="middle">API</text>
+      </svg>
     </div>
 
-    <!-- Contact Form -->
-    <section id="contact" class="wow animated fadeInUp">
-      <div class="gradient-background p-5 text-white" style="padding-bottom: 10px !important;">
-        <div class="container">
-          <form id="contact-form">
-            <h1 class="display-5">Contact me</h1>
-            <div class="form-row">
-              <div class="form-group col-sm">
-                <label for="name">Name</label>
-                <input type="text" class="form-control" id="name" placeholder="Your name" required>
-                <small id="nameHelpBlock" class="form-text text-warning"></small>
-              </div>
-              <div class="form-group col-sm">
-                <label for="email">Email</label>
-                <input type="email" class="form-control" id="email" placeholder="example@email.com" name="email" required>
-                <small id="emailHelpBlock" class="form-text text-warning"></small>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea class="form-control" id="message" rows="3" placeholder="Write your message. I'll answer as soon as possible." required></textarea>
-              <small id="messageHelpBlock" class="form-text text-warning"></small>
-            </div>
-
-            <div class="text-right">
-              <button id="send_button" class="btn btn-outline-light mb-2 ml-auto">Send Message</button>
-            </div>
-
-          </form>
+    <section id="about">
+      <div class="wrap split">
+        <h2>About</h2>
+        <div class="about">
+          <div>
+            <p>10+ years building software, from projects and classrooms in Cuba to backend platforms at Quickbase, Deutsche Telekom and FIRST here in Sofia.</p>
+            <p>I design and run scalable, distributed systems: the services, the infrastructure and everything that keeps them healthy in production. Lately I've been pairing that with AI agents, orchestrating them as part of how I build, review and ship.</p>
+            <p class="signoff">If it's fun, let's code it. PD: Go JavaScript!!!</p>
+          </div>
+          <img src="assets/img/profile-4.jpg" alt="Portrait of Santiago Almeida Bolaños" width="144" height="144">
         </div>
-
-        <!-- Footer -->
-
-        <footer class="text-center">
-          <p style="padding-bottom: 0">Santiago Almeida Bolaños · 2017–2026</p>
-        </footer>
       </div>
-
     </section>
 
-    <!-- Modal from message sent confirmation -->
-    <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="confirmModalLabel">Message sent</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+    <section id="skills">
+      <div class="wrap split">
+        <h2>What I work on</h2>
+        <div class="skills">
+          <div>
+            <h3>Architecture</h3>
+            <p>Distributed systems, microservices, event-driven design, REST and federated GraphQL APIs</p>
           </div>
-          <div class="modal-body">
-            Thanks for writing. I'll answer as soon as possible.
+          <div>
+            <h3>Platform</h3>
+            <p>Kubernetes, Docker, AWS and serverless, observability and production monitoring</p>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-primary">OK</button>
+          <div>
+            <h3>Code</h3>
+            <p>TypeScript, Node.js, NestJS</p>
+          </div>
+          <div>
+            <h3>AI engineering</h3>
+            <p>Coordinating coding agents across implementation, review and testing</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
+    <section id="experience">
+      <div class="wrap split">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li class="job current">
+            <div class="when">2025 – 2026</div>
+            <div>
+              <h3>Senior Software Engineer</h3>
+              <p class="org">FIRST – Best in Sports, Sofia</p>
+              <ul>
+                <li>Designed and evolved a scalable, event-driven microservices architecture for a sports platform</li>
+                <li>Owned services end to end, from design to deployment, operation and monitoring on Kubernetes</li>
+                <li>Brought AI agents into the team's engineering workflow, coordinating them across implementation, review and testing</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2021 – 2024</div>
+            <div>
+              <h3>Senior Software Engineer</h3>
+              <p class="org">Quickbase, Sofia</p>
+              <ul>
+                <li>Built and evolved serverless GraphQL services behind core features of an enterprise low-code platform</li>
+                <li>Played a key part in moving the platform to the cloud, from service design to production monitoring</li>
+                <li>Shaped the API layer that powered the product's UI modernization</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2019 – 2021</div>
+            <div>
+              <h3>Senior Software Engineer</h3>
+              <p class="org">Musala Soft for Deutsche Telekom, Sofia</p>
+              <ul>
+                <li>Moved Qivicon smart-home IoT services to the cloud, building the components that let them scale</li>
+                <li>Designed a federated GraphQL architecture that brought the platform's APIs together</li>
+                <li>Built event-driven backend services around device data and events</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2018 – 2019</div>
+            <div>
+              <h3>Full Stack Developer</h3>
+              <p class="org">Mauer Principles and Kewelta</p>
+              <ul>
+                <li>Built JavaScript microservices for authentication, chat, notifications and message-driven apps</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2014 – 2019</div>
+            <div>
+              <h3>Developer and lecturer in Cuba</h3>
+              <p class="org">University of Matanzas, XETID, DESOFT, ARCOS-BBI</p>
+              <ul>
+                <li>Built web apps and Docker-based microservices for the University of Matanzas and taught modern JavaScript there</li>
+                <li>Built EncontrArte, a mobile app for the National Council of the Performing Arts, and a rights-management system for Cuba's music authors' agency</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/popper.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-    <script src="assets/js/navbar-fixed.js"></script>
-    <script src="assets/js/wow.min.js"></script>
-    <script>
-        new WOW().init();
-    </script>
-    <script src="assets/js/app.js"></script>
+    <section id="background">
+      <div class="wrap split">
+        <h2>Education and achievements</h2>
+        <ul class="facts">
+          <li>Postgraduate in Ontologies and their Applications<span>University of Informatics Sciences, Havana, 2018</span></li>
+          <li>B.Eng. in Information Technology<span>University of Matanzas, 2017</span></li>
+          <li>ACM-ICPC Caribbean Finals<span>Represented the University of Matanzas in 2014 and 2015, and led the team to 13th place in 2015</span></li>
+          <li>SemEval 2014<span>Co-authored a paper on semantic similarity and sentiment analysis</span></li>
+          <li>Languages<span>Spanish (native), English (full professional), Bulgarian (basic)</span></li>
+        </ul>
+      </div>
+    </section>
 
-    <script>
-        // Remove the old offline cache so visitors always get the latest version
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function (regs) {
-                regs.forEach(function (r) { r.unregister(); });
-            });
-        }
-        if ('caches' in window) {
-            caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); });
-        }
-    </script>
-  </body>
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Have a backend that needs to scale without the drama?</h2>
+        <a class="mail" href="mailto:santiagoalmeidabolannos@gmail.com">santiagoalmeidabolannos@gmail.com</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/santiago-almeida-bola%C3%B1os-923a4396/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/santiagoalmeidabolannos" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://santiago-almeida.com" target="_blank" rel="noopener">Hobby lab</a>
+          <a href="https://www.instagram.com/santi_and_the_camera" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Santiago Almeida Bolaños, Sofia, 2026</div>
+  </footer>
+
+  <script>
+    // Retire the old offline cache so visitors always get the latest version
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });
+    }
+    if ('caches' in window) {
+      caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); });
+    }
+  </script>
+</body>
 </html>
