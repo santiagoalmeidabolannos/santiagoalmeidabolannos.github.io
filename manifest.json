@@ -1,14 +1,13 @@
 {
-  "name": "Santiago Almeida, Web Developer",
+  "name": "Santiago Almeida Bolaños · Senior Software Engineer",
   "short_name": "Santiago Almeida",
   "theme_color": "#22c1c3",
   "background_color": "#ffffff",
   "display": "browser",
-  "Scope": "/",
   "start_url": "/",
   "icons": [
     {
-      "src": "images/icons/icon-72x72.png",
+      "src": "assets/icons/icon-72x72.png",
       "sizes": "72x72",
       "type": "image/png"
     },
@@ -48,5 +47,5 @@
       "type": "image/png"
     }
   ],
-  "splash_pages": null
+  "scope": "/"
 }
